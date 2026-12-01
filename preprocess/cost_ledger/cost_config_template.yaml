@@ -1,0 +1,58 @@
+# Cost config for the certified cascade cost ledger.  DO NOT invent prices.
+# Leave *_usd fields null until a real, dated price is filled in by a human.
+# If a price is null, the ledger computes raw GPU-seconds / token counts and leaves
+# the dollar-equivalent and dollar-normalized columns null (never guessed).
+
+local_gpu:
+  sku: "A10"
+  hourly_usd_mode: "per_gpu"     # "per_gpu" (default; charge all N GPUs) or "per_node"
+  hourly_usd: 0.203              # $/GPU-hour, A10 spot
+  source: "vast.ai (spot A10)"
+  price_date: "YYYY-MM-DD"
+  notes: "per-GPU spot rate"
+
+local_models:
+  llama_3_2_3b:
+    model_path: "<path-or-hf-id-of-the-3B-model>"
+    num_gpus: 1
+    inference_engine: "hf_transformers_forward"   # measured; not vLLM
+    quantization: "none_bf16"
+    batch_size_main: 1
+  qwen3_14b:
+    model_path: "<path-or-hf-id-of-the-14B-model>"
+    num_gpus: 1
+    inference_engine: "hf_transformers_forward"
+    quantization: "nf4_4bit_double"   # deployed 4-bit (bf16 ~29GB does NOT fit one 22GB A10; fits 1 A10 in 4-bit)
+    batch_size_main: 1
+  llama_3_3_70b:
+    model_path: "<path-or-hf-id-of-the-70B-model>"
+    num_gpus: 4                  # 4x A10 tensor-sharded via device_map=auto -> charge 4 GPU-sec/sec
+    inference_engine: "hf_transformers_forward"
+    quantization: "nf4_4bit_double"
+    tensor_parallel_size: 4
+    batch_size_main: 1
+
+api_models:
+  gpt_5_4:
+    api_model_id: "gpt-5.4"
+    reasoning_effort: "low"
+    input_usd_per_1m_tokens: 2.50    # short-context (<=272K); long-context is 5.00
+    output_usd_per_1m_tokens: 15.00  # output includes REASONING tokens; long-context 22.50
+    cached_input_usd_per_1m_tokens: 0.25  # if prompt-caching hits the repeated system prompt (not assumed)
+    fixed_usd_per_request: 0.0
+    source: "provider price list"
+    price_date: "YYYY-MM-DD"
+  gpt_4o:
+    api_model_id: "gpt-4o"
+    reasoning_effort: null       # non-reasoning
+    input_usd_per_1m_tokens: null
+    output_usd_per_1m_tokens: null
+    fixed_usd_per_request: 0.0
+    source: "manual"
+    price_date: "YYYY-MM-DD"
+    notes: "single-token answer; usable logprobs"
+
+human:
+  h_values_normalized: [5, 10, 25, 50, 100]
+  default_h: 50
+  notes: "Human cost is a scenario parameter, not a universal value; sweep it."
