@@ -24,24 +24,23 @@ We evaluate BABR on MMLU and HotpotQA across both routing topologies and a range
 
 This is the initial release of the core BABR implementation, based on the code supplement submitted with our AAAI-27 paper. It includes the routing algorithm, independent certification, dataset-specific backends, and preprocessing and cost-measurement scripts.
 
-The full reproducibility package is forthcoming. It will include cached model outputs, prepared evaluation data (subject to applicable data and model terms), baseline implementations, additional experimental scripts, result aggregation, and detailed reproduction instructions. The current release is not yet a complete end-to-end reproduction package for all results in the paper.
+The full reproducibility package is forthcoming. It will include cached model outputs, prepared evaluation data (subject to applicable data and model terms), baseline implementations, additional experimental scripts, result aggregation, and detailed reproduction instructions. 
 
 ## Repository Structure
 
 ```text
 BABR/
-├── babr/
-│   ├── run_babr.py          # Experiment entry point
-│   ├── dual_guided_core.py  # Boundary-adaptive generation and policy selection
-│   ├── certify.py           # Clopper–Pearson certification
-│   ├── rules.py             # Certificate-aware admission rules
-│   ├── topo_split.py        # Fit, optimization, certification, and test splits
-│   └── evaluate.py          # Evaluation utilities
-├── backends/               # MMLU and HotpotQA feature, risk, DP, and topology modules
+├── run_babr.py          # Experiment entry point
+├── dual_guided_core.py  # Boundary-adaptive generation and policy selection
+├── certify.py           # Clopper–Pearson certification
+├── rules.py             # Certificate-aware admission rules
+├── topo_split.py        # Fit, optimization, certification, and test splits
+├── evaluate.py          # Evaluation utilities
+├── backends/            # MMLU and HotpotQA feature, risk, DP, and topology modules
 ├── preprocess/
-│   ├── mmlu/                # MMLU inference and cache preparation
-│   ├── hotpotqa/            # HotpotQA inference and cache preparation
-│   └── cost_ledger/         # Local-model and API cost measurement
+│   ├── mmlu/            # MMLU inference and cache preparation
+│   ├── hotpotqa/        # HotpotQA inference and cache preparation
+│   └── cost_ledger/     # Local-model and API cost measurement
 └── README.md
 ```
 
