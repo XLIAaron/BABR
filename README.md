@@ -1,4 +1,5 @@
 # BABR: Boundary-Adaptive Bellman Routing
+[![Read the Paper on arXiv](https://img.shields.io/badge/Read_the_Paper-arXiv-007EC6?style=plastic)](https://arxiv.org/pdf/2612.02027)
 
 Official implementation of **Trajectory-Cost Optimization for Multi-Stage LLM Routing with Finite-Sample Deployment Guarantees**, accepted to the Main Technical Track of **AAAI 2027**.
 
@@ -85,13 +86,14 @@ The runner writes CSV results to `babr/`, including policy-selection and certifi
 If you find BABR useful in your research, please cite our paper:
 
 ```bibtex
-@inproceedings{li2027babr,
-  title     = {Trajectory-Cost Optimization for Multi-Stage LLM Routing with Finite-Sample Deployment Guarantees},
-  author    = {Li, Xueyang and Xu, Naihao and Xu, Gelei and Chiu, Ching-Hao
-               and Huang, Kun and Chen, Danny Z. and Shi, Yiyu},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027},
-  note      = {Accepted}
+@misc{li2026trajectorycostoptimizationmultistagellm,
+      title={Trajectory-Cost Optimization for Multi-Stage LLM Routing with Finite-Sample Deployment Guarantees}, 
+      author={Xueyang Li and Naihao Xu and Gelei Xu and Ching-Hao Chiu and Kun Huang and Danny Z. Chen and Yiyu Shi},
+      year={2026},
+      eprint={2612.02027},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.02027}, 
 }
 ```
 
